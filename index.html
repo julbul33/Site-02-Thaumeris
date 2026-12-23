@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thaumeris – Communauté francophone Dark RP</title>
+<meta name="description" content="Thaumeris : communauté francophone et française de Dark RP sur SCP : Secret Laboratory.">
+<style>
+:root { color-scheme: dark; }
+html, body { height: 100%; margin: 0; background: #000; overflow: hidden; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; background: #000; }
+.vignette { position: fixed; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,.7) 100%); }
+.top { position: fixed; z-index: 3; top: 0; left: 0; right: 0; box-sizing: border-box;
+  height: calc(88px + env(safe-area-inset-top, 0px));
+  padding: env(safe-area-inset-top, 0px) 0 0 calc(20px + env(safe-area-inset-left, 0px));
+  background: #000; border-bottom: 1px solid rgba(255,255,255,.45); display: flex; align-items: center; }
+.emb { height: 74px; width: auto; display: block; overflow: visible; }
+.emb path { stroke-linejoin: round; }
+.emb .a { fill: none; stroke: #8c8c8c; stroke-width: 68px; }
+.emb .b, .emb .k { fill: none; stroke: #000; stroke-width: 32px; }
+.emb .l { fill: none; stroke: #ffffff; stroke-width: 68px; filter: drop-shadow(0 0 4px #ffffff); }
+.emb .l, .emb .k { animation: run 5s linear infinite; }
+.emb .f { fill: #ffffff; stroke: none; }
+@keyframes run { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .l, .k { animation: none; opacity: 0; } }
+[hidden] { display: none !important; }
+.emb { cursor: pointer; }
+.nav { margin-left: 28px; height: 40px; padding: 0 22px; box-sizing: border-box; border-radius: 6px; background: #000;
+  border: 2px solid #ffffff; color: #ffffff; cursor: pointer; font: 600 15px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .12em; transition: box-shadow .2s, background .2s; }
+.nav:hover { box-shadow: 0 0 14px rgba(255,255,255,.6); }
+.nav[aria-current="page"] { background: #262626; }
+.nav:focus-visible, .go:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.home { position: fixed; z-index: 2; left: 0; right: 0; bottom: 0; top: calc(88px + env(safe-area-inset-top, 0px));
+  overflow: auto; box-sizing: border-box; padding: 28px 16px; display: flex; flex-wrap: wrap;
+  justify-content: center; align-content: center; gap: 24px; }
+.card { width: 300px; max-width: 100%; height: 300px; box-sizing: border-box; padding: 24px; display: flex; flex-direction: column;
+  background: rgba(0,0,0,.9); border: 1.5px solid #ffffff; border-radius: 8px; box-shadow: 0 0 22px rgba(255,255,255,.2);
+  animation: rise .5s ease-out both; }
+.card:nth-child(2) { animation-delay: .1s; }
+.card h2 { margin: 0 0 10px; font: 700 21px/1.2 ui-sans-serif, system-ui, sans-serif; color: #f5f5f5; }
+.card p { margin: 0 0 16px; flex: 1; font: 400 14.5px/1.5 ui-sans-serif, system-ui, sans-serif; color: #bdbdbd; }
+.go { display: block; box-sizing: border-box; text-align: center; text-decoration: none; width: calc(100% - 24px); margin: 0 auto 4px; padding: 16px 12px; border-radius: 6px;
+  background: #000; border: 2px solid #ffffff; color: #ffffff; font: 600 16px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .06em; transition: box-shadow .2s, background .2s; }
+.go:hover { background: #262626; box-shadow: 0 0 14px rgba(255,255,255,.6); }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) { .card { animation: none; } }
+.nav + .nav { margin-left: 12px; }
+.rules { position: fixed; z-index: 2; left: 0; right: 0; bottom: 0; top: calc(88px + env(safe-area-inset-top, 0px));
+  overflow: auto; box-sizing: border-box; padding: 1cm min(5cm, 15vw); }
+.panel { box-sizing: border-box; width: 100%; padding: 32px 36px; background: rgba(0,0,0,.92);
+  border: 1.5px solid #ffffff; border-radius: 8px; box-shadow: 0 0 22px rgba(255,255,255,.2); animation: rise .5s ease-out both; }
+.panel h2 { margin: 0 0 28px; text-align: center; font: 800 clamp(28px, 4vw, 44px)/1.15 ui-sans-serif, system-ui, sans-serif; color: #f5f5f5; }
+.panel ol { margin: 0; padding-left: 1.6em; font: 400 17px/1.6 ui-sans-serif, system-ui, sans-serif; color: #e8e8e8; }
+.panel li { margin-bottom: 14px; padding-left: 6px; }
+.panel li::marker { color: #ffffff; font-weight: 700; }
+.panel .note { margin: 22px 0 0; text-align: center; font: italic 400 15px/1.5 ui-sans-serif, system-ui, sans-serif; color: #bdbdbd; }
+@media (prefers-reduced-motion: reduce) { .panel { animation: none; } }
+.menu { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 24px; padding: 28px 16px; }
+button.go { cursor: pointer; }
+.back { margin: 0 0 20px; padding: 9px 14px; border-radius: 6px; background: #000; border: 1.5px solid #ffffff; color: #ffffff;
+  cursor: pointer; font: 600 14px/1 ui-sans-serif, system-ui, sans-serif; transition: background .2s; }
+.back:hover { background: #262626; }
+.back:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.panel .sub { margin: -16px 0 28px; text-align: center; color: #bdbdbd; font: 400 15px/1.4 ui-sans-serif, system-ui, sans-serif; }
+.panel h3 { margin: 0 0 12px; font: 700 19px/1.25 ui-sans-serif, system-ui, sans-serif; color: #f5f5f5; }
+.rl { list-style: none; margin: 0; padding: 0; font: 400 16.5px/1.55 ui-sans-serif, system-ui, sans-serif; color: #e8e8e8; }
+.panel .rl li { display: flex; gap: 14px; margin-bottom: 12px; padding-left: 0; }
+.rl b { flex: none; min-width: 2.6em; color: #ffffff; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+.box { box-sizing: border-box; padding: 20px 22px; border: 1px solid rgba(255,255,255,.55); border-radius: 8px; background: rgba(255,255,255,.04); }
+.role .hd { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
+.role h3 { margin: 0; }
+.pic { flex: none; width: 76px; height: 76px; box-sizing: border-box; border: 1.5px dashed rgba(255,255,255,.7); border-radius: 6px; background: #000; }
+.role h4 { margin: 14px 0 6px; font: 700 12.5px/1 ui-sans-serif, system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #ffffff; }
+.role ul { margin: 0; padding-left: 1.2em; font: 400 15.5px/1.5 ui-sans-serif, system-ui, sans-serif; color: #e8e8e8; }
+.panel .role li { margin-bottom: 4px; padding-left: 0; }
+.role li::marker { color: #ffffff; }
+.role .none { margin: 0; color: #8a8a8a; }
+.poster { padding: 28px 16px; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.82); }
+.aff { position: relative; box-sizing: border-box; width: min(900px, 100%); padding: 36px 28px 32px; border: 1px solid rgba(255,255,255,.28);
+  display: flex; flex-direction: column; align-items: center; }
+.cn { position: absolute; width: 26px; height: 26px; border: 2px solid #fff; }
+.cn.tl { top: -7px; left: -7px; border-right: 0; border-bottom: 0; } .cn.tr { top: -7px; right: -7px; border-left: 0; border-bottom: 0; }
+.cn.bl { bottom: -7px; left: -7px; border-right: 0; border-top: 0; } .cn.br { bottom: -7px; right: -7px; border-left: 0; border-top: 0; }
+.logo-wrap { position: relative; width: clamp(170px, 32vh, 280px); aspect-ratio: 1; display: grid; place-items: center; }
+.logo-wrap .emb { height: 60%; cursor: default; position: relative; }
+.ring { position: absolute; inset: 0; border: 1px dashed rgba(255,255,255,.4); border-radius: 50%; animation: spin 48s linear infinite; }
+.ring.r2 { inset: -16px; border: 1px solid rgba(255,255,255,.14); animation-direction: reverse; animation-duration: 70s; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.aff h1 { margin: 22px 0 6px; padding-left: .34em; letter-spacing: .34em; text-align: center; color: #fff;
+  font: 800 clamp(32px, 7vw, 76px)/1 ui-sans-serif, system-ui, sans-serif; text-shadow: 0 0 30px rgba(255,255,255,.25); }
+.tagline { display: flex; align-items: center; gap: 16px; margin: 0; width: 100%; justify-content: center; text-align: center;
+  font: 600 clamp(11px, 1.6vw, 15px)/1.4 ui-sans-serif, system-ui, sans-serif; letter-spacing: .3em; text-transform: uppercase; color: #bdbdbd; }
+.tagline::before, .tagline::after { content: ""; flex: 1; max-width: 120px; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.6)); }
+.tagline::after { transform: scaleX(-1); }
+.signs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 26px 0; }
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px 10px 14px; color: #fff; border: 1px solid rgba(255,255,255,.75);
+  font: 600 12px/1 ui-sans-serif, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); background: rgba(255,255,255,.05); }
+.plaque { width: min(680px, 100%); padding: 2px; background: #fff;
+  clip-path: polygon(24px 0, calc(100% - 24px) 0, 100% 24px, 100% calc(100% - 24px), calc(100% - 24px) 100%, 24px 100%, 0 calc(100% - 24px), 0 24px); }
+.plaque .in { box-sizing: border-box; padding: 26px 38px; background: #000; text-align: center;
+  clip-path: polygon(23px 0, calc(100% - 23px) 0, 100% 23px, 100% calc(100% - 23px), calc(100% - 23px) 100%, 23px 100%, 0 calc(100% - 23px), 0 23px); }
+.plaque p { margin: 0; font: 400 clamp(15px, 1.8vw, 18px)/1.7 ui-sans-serif, system-ui, sans-serif; color: #e8e8e8; }
+.plaque b { color: #fff; letter-spacing: .08em; }
+@media (prefers-reduced-motion: reduce) { .ring { animation: none; } }
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<div class="vignette"></div>
+<div class="top">
+  <svg class="emb" viewBox="-12 3 1277 1175" role="img" aria-label="Emblème">
+    <path class="a" d="M441 63 402 184 351 212 320 233 283 263 258 287 228 321 185 384 153 451 132 521 123 582 124 660 48 745 193 992 307 993 334 1017 370 1043 411 1067 448 1084 487 1098 525 1108 567 1115 603 1118 647 1118 691 1114 730 1107 788 1090 820 1077 873 1049 916 1019 946 993 1059 993 1205 745 1129 661 1130 589 1120 517 1109 477 1095 439 1058 368 1027 324 974 267 924 227 885 202 851 184 812 63Z"/>
+    <path class="b" d="M441 63 402 184 351 212 320 233 283 263 258 287 228 321 185 384 153 451 132 521 123 582 124 660 48 745 193 992 307 993 334 1017 370 1043 411 1067 448 1084 487 1098 525 1108 567 1115 603 1118 647 1118 691 1114 730 1107 788 1090 820 1077 873 1049 916 1019 946 993 1059 993 1205 745 1129 661 1130 589 1120 517 1109 477 1095 439 1058 368 1027 324 974 267 924 227 885 202 851 184 812 63Z"/>
+    <path class="l" pathLength="1" style="stroke-dasharray:0.0850 0.9150;animation-duration:5.43s" d="M441 63 402 184 351 212 320 233 283 263 258 287 228 321 185 384 153 451 132 521 123 582 124 660 48 745 193 992 307 993 334 1017 370 1043 411 1067 448 1084 487 1098 525 1108 567 1115 603 1118 647 1118 691 1114 730 1107 788 1090 820 1077 873 1049 916 1019 946 993 1059 993 1205 745 1129 661 1130 589 1120 517 1109 477 1095 439 1058 368 1027 324 974 267 924 227 885 202 851 184 812 63Z"/>
+    <path class="k" pathLength="1" style="stroke-dasharray:0.0850 0.9150;animation-duration:5.43s" d="M441 63 402 184 351 212 320 233 283 263 258 287 228 321 185 384 153 451 132 521 123 582 124 660 48 745 193 992 307 993 334 1017 370 1043 411 1067 448 1084 487 1098 525 1108 567 1115 603 1118 647 1118 691 1114 730 1107 788 1090 820 1077 873 1049 916 1019 946 993 1059 993 1205 745 1129 661 1130 589 1120 517 1109 477 1095 439 1058 368 1027 324 974 267 924 227 885 202 851 184 812 63Z"/>
+    <path class="f" fill-rule="evenodd" d="M603 173 603 265 601 267 554 272 509 283 469 298 433 316 394 342 363 369 342 392 315 429 292 472 279 505 266 555 261 596 261 636 266 678 275 715 290 755 218 793 239 831 311 795 345 843 386 884 434 919 486 946 529 961 564 969 606 974 647 974 689 969 737 957 776 942 821 918 865 886 901 851 923 824 943 794 1015 831 1035 793 963 755 979 711 988 671 992 629 990 577 982 533 972 500 950 451 928 415 908 389 878 358 851 336 814 312 779 295 733 279 684 269 653 267 651 265 651 173ZM918 499 930 529 937 556 943 600 943 634 939 669 930 705 920 731 915 731 866 705 879 677 771 685 831 769 844 746 848 744 899 771 890 787 868 815 837 846 808 869 774 890 737 907 703 918 660 926 628 927 630 914 659 821 659 535 818 535 781 571 689 572 689 789 709 740 734 696 734 613 799 612ZM336 498 455 612 520 613 520 696 546 743 564 789 564 571 472 571 435 535 595 535 595 821 627 926 625 928 578 924 543 916 509 904 474 887 440 865 413 843 380 809 354 773 356 770 406 744 410 746 423 769 483 685 375 678 388 705 336 732 333 731 322 702 314 669 310 635 310 600 318 548 326 521ZM342 483 365 444 387 416 414 389 444 366 477 347 510 333 546 322 592 314 603 315 603 382 568 384 627 483 687 383 653 383 651 381 651 315 663 314 705 321 742 332 775 346 818 372 844 393 876 427 899 460 911 484 343 485ZM441 63 402 184 351 212 320 233 283 263 258 287 228 321 185 384 153 451 132 521 123 582 124 660 48 745 193 992 307 993 334 1017 370 1043 411 1067 448 1084 487 1098 525 1108 567 1115 603 1118 647 1118 691 1114 730 1107 788 1090 820 1077 873 1049 916 1019 946 993 1059 993 1205 745 1129 661 1130 589 1120 517 1109 477 1095 439 1058 368 1027 324 974 267 924 227 885 202 851 184 812 63ZM474 103 779 103 817 214 873 243 927 281 977 329 1022 389 1042 424 1058 459 1071 496 1080 531 1089 603 1088 650 1085 675 1153 748 1035 951 931 951 898 981 855 1012 833 1025 779 1050 739 1063 685 1074 656 1077 598 1077 561 1073 514 1063 479 1052 441 1036 377 998 350 977 323 951 218 951 100 748 167 676 164 598 171 540 188 477 217 412 259 349 306 298 341 269 373 247 436 214Z"/>
+  </svg>
+  <button class="nav" id="nav" type="button">Accueil</button>
+  <button class="nav" id="nav2" type="button">Règlement</button>
+</div>
+<main class="home" id="home" hidden>
+  <section class="card">
+    <h2>SCP&nbsp;: Secret Laboratory</h2>
+    <p>Un jeu d’horreur multijoueur gratuit, inspiré de l’univers de la Fondation SCP. Échappe-toi du complexe, aide la Fondation à rétablir l’ordre… ou deviens un SCP&nbsp;!</p>
+    <a class="go" href="https://store.steampowered.com/app/700330/SCP_Secret_Laboratory/" target="_blank" rel="noopener noreferrer">Découvrir le jeu</a>
+  </section>
+  <section class="card">
+    <h2>Discord</h2>
+    <p>Notre serveur est une communauté autour du jeu SCP&nbsp;: Secret Laboratory. On y parle du jeu, on joue ensemble et on fait du RolePlay, le tout dans une ambiance sympa. Viens nous rejoindre&nbsp;!</p>
+    <a class="go" href="https://discord.gg/Xb4cPExmdN" target="_blank" rel="noopener noreferrer">Rejoindre le Discord</a>
+  </section>
+</main>
+<main class="rules menu" id="p-reglement" hidden><section class="card"><h2>Comité d’éthique</h2><p>Le respect du personnel, des Class D, des anomalies, et les sanctions.</p><button class="go" type="button" data-go="ethique">Consulter</button></section><section class="card"><h2>Comportement RP</h2><p>Le règlement général : les règles à respecter en jeu.</p><button class="go" type="button" data-go="comportement">Consulter</button></section><section class="card"><h2>Rôles personnalisés</h2><p>Chaque rôle de la Fondation, avec ses alliés et ses objectifs.</p><button class="go" type="button" data-go="roles">Consulter</button></section></main>
+<main class="rules" id="p-ethique" hidden><section class="panel"><button class="back" type="button" data-go="reglement">← Retour au règlement</button><h2>Éthique de la Fondation SCP</h2><p class="sub">Règlement Thaumeris · Dark RP SCP Secret Laboratory</p><div class="grid"><section class="box"><h3>1. Respect du personnel</h3><ul class="rl"><li><b>1.1</b><span>Tout le personnel doit être respecté, quel que soit son grade ou son rôle.</span></li><li><b>1.2</b><span>Les insultes et le harcèlement entre membres de la Fondation sont interdits.</span></li><li><b>1.3</b><span>Aucune discrimination n’est tolérée au sein de la Fondation.</span></li><li><b>1.4</b><span>Un camarade blessé doit être soigné en priorité : on ne le laisse pas mourir.</span></li><li><b>1.5</b><span>L’abus de pouvoir est interdit : un grade ne donne pas tous les droits.</span></li></ul></section><section class="box"><h3>2. Traitement des Class D</h3><ul class="rl"><li><b>2.1</b><span>Les Class D restent des êtres humains et doivent être traités avec respect.</span></li><li><b>2.2</b><span>Un Class D ne peut être tué qu’après 3 sommations et pour un motif valable.</span></li><li><b>2.3</b><span>Les tests sur Class D doivent être autorisés par un Scientifique ou un supérieur.</span></li><li><b>2.4</b><span>La torture et les mauvais traitements gratuits sont interdits.</span></li><li><b>2.5</b><span>Un Class D qui coopère doit être traité avec humanité, sans violence inutile.</span></li></ul></section><section class="box"><h3>3. Respect des anomalies</h3><ul class="rl"><li><b>3.1</b><span>Les anomalies doivent être respectées : aucun mauvais traitement gratuit.</span></li><li><b>3.2</b><span>Une anomalie ne doit jamais être détruite sans ordre : la Fondation contient avant de neutraliser.</span></li><li><b>3.3</b><span>Il est interdit de provoquer ou d’énerver un SCP sans raison RP.</span></li><li><b>3.4</b><span>Seul le personnel autorisé peut approcher ou interagir avec une anomalie.</span></li><li><b>3.5</b><span>Toute brèche de confinement doit être signalée immédiatement.</span></li></ul></section><section class="box"><h3>4. Respect des règles de la Fondation</h3><ul class="rl"><li><b>4.1</b><span>Les ordres de la hiérarchie doivent être respectés s’ils sont conformes à l’éthique.</span></li><li><b>4.2</b><span>Le secret de la Fondation doit être gardé : rien ne doit être révélé aux civils.</span></li><li><b>4.3</b><span>Toute expérience doit avoir un but scientifique et une autorisation.</span></li><li><b>4.4</b><span>Tout manquement à l’éthique doit être signalé à la hiérarchie.</span></li><li><b>4.5</b><span>Chaque membre doit connaître et respecter le règlement de son rôle.</span></li></ul></section><section class="box"><h3>5. Ennemis, otages et civils</h3><ul class="rl"><li><b>5.1</b><span>Les prisonniers ennemis doivent être traités avec dignité.</span></li><li><b>5.2</b><span>Un interrogatoire se fait sans torture.</span></li><li><b>5.3</b><span>Les civils et les otages ne doivent pas être maltraités.</span></li><li><b>5.4</b><span>Un otage ne peut être tué qu’après 3 sommations et sur ordre de la hiérarchie.</span></li><li><b>5.5</b><span>Quelqu’un qui se rend doit être respecté : on ne lui tire pas dessus.</span></li></ul></section><section class="box"><h3>6. Sanctions</h3><ul class="rl"><li><b>6.1</b><span>Un membre qui viole l’éthique peut être sanctionné.</span></li><li><b>6.2</b><span>Les sanctions vont de l’avertissement à la rétrogradation.</span></li><li><b>6.3</b><span>Un manquement grave peut mener à la détention ou au passage en Class D.</span></li><li><b>6.4</b><span>Les décisions du staff se contestent par ticket, pas en jeu.</span></li><li><b>6.5</b><span>En cas de doute, le staff a le dernier mot.</span></li></ul></section></div></section></main>
+<main class="rules" id="p-comportement" hidden><section class="panel"><button class="back" type="button" data-go="reglement">← Retour au règlement</button><h2>Comportement RP</h2><p class="sub">Règlement Général</p><ul class="rl"><li><b>1.1</b><span>Tout kill injustifié (sauf sur les ennemis) est interdit. Par exemples, pour tuez des class D il faut mettre des sommations.</span></li><li><b>1.2</b><span>Pour tuer un otage ou un Class D il faut 3 somations. Ces trois somations sont applicables pour : non-respect des règles, insultes, comportement violent.</span></li><li><b>1.3</b><span>Il est interdit de connaître une information que vous n’êtes pas censé savoir (dite dans votre rôle d’avant ou autre).</span></li><li><b>1.4</b><span>Le Meta est interdit (utiliser les lunettes nocturnes pour voire à travers les murs, etc)</span></li><li><b>1.5</b><span>Pas d’insulte parentale. (Insulte hor-contexte RP non autorisé)</span></li><li><b>1.6</b><span>Le « Troll » (comportement abusif jugée non RP par la modération) est interdit.</span></li><li><b>1.7</b><span>Le Use Bug est formellement interdit (utiliser les bugs du jeux à son avantage)</span></li><li><b>1.8</b><span>Le Fear RP est obligatoire (Peur des armes, des somations, des menaces, etc).</span></li><li><b>1.9</b><span>Le Pain RP est obligatoire (Jouez la douleur)</span></li><li><b>1.10</b><span>Le skip rôle est interdit.</span></li><li><b>1.11</b><span>Le HRP en Game RP est interdit</span></li><li><b>1.12</b><span>Le HRP vocal est interdit</span></li><li><b>1.13</b><span>Hurler dans son micro pour rien est interdit</span></li><li><b>1.14</b><span>Toute les membres de la fondation doivent respectez l’éthiques</span></li><li><b>1.15</b><span>Tout les rôles doivent respectez le règlement personalisé</span></li></ul></section></main>
+<main class="rules" id="p-roles" hidden><section class="panel"><button class="back" type="button" data-go="reglement">← Retour au règlement</button><h2>Rôles personnalisés</h2><div class="grid"><section class="box role"><div class="hd"><div class="pic" role="img" aria-label="Emplacement image"></div><h3>Directeur</h3></div><h4>Alliés</h4><ul><li>Connait ces ennemis et alliés</li></ul><h4>Objectifs</h4><ul><li>Dirige la fondation</li><li>Dirige la sécurité</li><li>Connait la fondation</li></ul></section><section class="box role"><div class="hd"><div class="pic" role="img" aria-label="Emplacement image"></div><h3>Garde Superviseur</h3></div><h4>Alliés</h4><ul><li>Connait ces alliées</li></ul><h4>Objectifs</h4><ul><li>Dirige les gardes</li><li>Prend en charge la sécurité du site</li><li>Connait les objectifs de la fondation</li></ul></section><section class="box role"><div class="hd"><div class="pic" role="img" aria-label="Emplacement image"></div><h3>Garde</h3></div><h4>Alliés</h4><ul><li>Connait ces alliées</li></ul><h4>Objectifs</h4><ul><li>Surveille le site</li><li>Connait les objectif du site</li></ul></section><section class="box role"><div class="hd"><div class="pic" role="img" aria-label="Emplacement image"></div><h3>Garde Traitre</h3></div><h4>Alliés</h4><ul><li>Connait ces ennemis et alliées.</li><li>Doit agir avec les chaos (quand ils sont sur site)</li></ul><h4>Objectifs</h4><ul><li>Garde infiltrés dans la fondation</li><li>Doit attendre 20 minutes avant de faire toute action contre la fondations</li></ul></section><section class="box role"><div class="hd"><div class="pic" role="img" aria-label="Emplacement image"></div><h3>Conseiller O5</h3></div><h4>Alliés</h4><p class="none">—</p><h4>Objectifs</h4><ul><li>Bypasse</li><li>N’est la que pour observer ou moment de crise.</li></ul></section><section class="box role"><div class="hd"><div class="pic" role="img" aria-label="Emplacement image"></div><h3>Concierge</h3></div><h4>Alliés</h4><p class="none">—</p><h4>Objectifs</h4><ul><li>Doit nettoyer le site</li><li>Ancien Class D</li><li>Ne connait rien de la fondation (n’a pas conscience des SCP)</li><li>Peut se rebeller s’il se sent menacer</li></ul></section><section class="box role"><div class="hd"><div class="pic" role="img" aria-label="Emplacement image"></div><h3>Directeur Département Scientifique</h3></div><h4>Alliés</h4><ul><li>Agit avec la fondation</li></ul><h4>Objectifs</h4><ul><li>S’occupe de la validation des expériences</li><li>Dirige les scientifiques</li><li>Doit s’évacuer lors d’un code rouge</li></ul></section><section class="box role"><div class="hd"><div class="pic" role="img" aria-label="Emplacement image"></div><h3>Directeur Adjoint Département Scientifique</h3></div><h4>Alliés</h4><ul><li>Agit avec la fondation</li></ul><h4>Objectifs</h4><ul><li>Supervise les expériences</li><li>A accès à tous les SCP</li><li>Doit s’évacuer lors d’un code rouge</li></ul></section><section class="box role"><div class="hd"><div class="pic" role="img" aria-label="Emplacement image"></div><h3>Superviseur Scientifique</h3></div><h4>Alliés</h4><ul><li>Agit avec la fondation</li></ul><h4>Objectifs</h4><ul><li>Supervise les expériences</li><li>A accès à tous les SCP</li><li>Doit s’évacuer lors d’un code rouge</li></ul></section><section class="box role"><div class="hd"><div class="pic" role="img" aria-label="Emplacement image"></div><h3>Stagiare</h3></div><h4>Alliés</h4><ul><li>Agit avec la fondation.</li></ul><h4>Objectifs</h4><ul><li>Accompagne les expériences</li><li>N’a pas accès au SCP</li><li>N’a accès qu’a SCP 999.</li><li>Doit s’évacuer lors d’un code rouge</li><li>Un peut con</li></ul></section></div></section></main>
+<script>
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const RED = '255,255,255', S = Math.SQRT1_2;
+const D = { x: S, y: -S };   // direction : bas-gauche -> haut-droit
+const DRIFT = 26;            // vitesse de déplacement des logos (px/s)
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W, H, M, Wt, Ht, nodes, edges, pulses = [], spawnT = 0, last = 0;
+
+// Emblème (rayon 1) : anneau à 3 encoches, cercle, 3 flèches, T
+const P = (() => {
+  const T3 = Math.PI * 2 / 3;
+  const R = Math.hypot(.4, .78), aD = Math.atan2(-.78, .4), aA = Math.atan2(-.78, -.4);
+  const tab = [[-.4, -.78], [-.31, -1], [.31, -1], [.4, -.78]];
+  const poly = pts => {
+    const p = new Path2D();
+    pts.forEach(([x, y], i) => i ? p.lineTo(x, y) : p.moveTo(x, y));
+    p.closePath(); return p;
+  };
+  const out = new Path2D();
+  for (let k = 0; k < 3; k++) {
+    const c = Math.cos(k * T3), s = Math.sin(k * T3);
+    tab.forEach(([x, y], i) => {
+      const X = x * c - y * s, Y = x * s + y * c;
+      (k === 0 && i === 0) ? out.moveTo(X, Y) : out.lineTo(X, Y);
+    });
+    out.arc(0, 0, R, aD + k * T3, aA + (k + 1) * T3);
+  }
+  out.closePath();
+  const ring = new Path2D(); ring.arc(0, 0, .6, 0, 7);
+  const ring2 = new Path2D(); ring2.arc(0, 0, .5, 0, 7);
+  const arrow = poly([[-.035, -.82], [.035, -.82], [.035, -.58], [.13, -.58], [0, -.4], [-.13, -.58], [-.035, -.58]]);
+  const t = poly([[-.59, -.37], [.59, -.37], [.32, -.19], [.065, -.19], [.065, .12], [0, .44], [-.065, .12], [-.065, -.19], [-.32, -.19]]);
+  const spikes = new Path2D();
+  spikes.addPath(poly([[-.21, -.15], [-.125, -.15], [-.115, .17]]));
+  spikes.addPath(poly([[.21, -.15], [.125, -.15], [.115, .17]]));
+  return { out, ring, ring2, arrow, t, spikes };
+})();
+
+// Le réseau vit sur un tore plus grand que l'écran : les logos sortent en haut à droite
+// et réapparaissent en bas à gauche, hors champ.
+function build() {
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const gap = Math.max(120, Math.min(W, H) / 6.5);
+  const rs = Math.max(.8, Math.min(1, gap / 170));
+  M = gap * 2.2; Wt = W + 2 * M; Ht = H + 2 * M;
+  const cols = Math.round(Wt / gap), rows = Math.round(Ht / gap);
+  const cw = Wt / cols, ch = Ht / rows;
+  nodes = [];
+  for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
+    nodes.push({
+      x: -M + (i + .5 + (Math.random() - .5) * .5) * cw,
+      y: -M + (j + .5 + (Math.random() - .5) * .5) * ch,
+      r: (14 + Math.random() * 8) * rs, glow: 0, nb: [], fw: []
+    });
+  }
+  const mi = (v, T) => ((v + T / 2) % T + T) % T - T / 2;
+  edges = []; const seen = new Set();
+  nodes.forEach((a, ia) => {
+    nodes.map((b, ib) => {
+      const dx = mi(b.x - a.x, Wt), dy = mi(b.y - a.y, Ht);
+      return { ib, dx, dy, d: Math.hypot(dx, dy) };
+    })
+      .filter(o => o.ib !== ia && o.d < gap * 1.8)
+      .sort((u, v) => u.d - v.d).slice(0, 4)
+      .forEach(o => {
+        const k = Math.min(ia, o.ib) + '-' + Math.max(ia, o.ib);
+        if (seen.has(k)) return; seen.add(k);
+        const b = nodes[o.ib];
+        edges.push({ a, dx: o.dx, dy: o.dy });
+        a.nb.push({ n: b, dx: o.dx, dy: o.dy });
+        b.nb.push({ n: a, dx: -o.dx, dy: -o.dy });
+      });
+  });
+  nodes.forEach(n => { n.fw = n.nb.filter(e => e.dx * D.x + e.dy * D.y > 4); });
+  pulses = [];
+}
+
+function send(f, e) {
+  pulses.push({ f, e, t: 0, len: Math.hypot(e.dx, e.dy), speed: 330 + Math.random() * 120 });
+}
+
+function fire(n) {
+  n.glow = 1;
+  if (!n.fw.length || pulses.length > 90) return;
+  const pool = n.fw.slice().sort(() => Math.random() - .5);
+  send(n, pool[0]);
+  if (pool[1] && Math.random() < .28) send(n, pool[1]);
+}
+
+function spawn() {
+  const c = nodes.filter(n => n.x > 0 && n.x < W && n.y > 0 && n.y < H)
+    .sort((a, b) => (a.x * D.x + a.y * D.y) - (b.x * D.x + b.y * D.y)).slice(0, 6);
+  if (c.length) fire(c[Math.floor(Math.random() * c.length)]);
+}
+
+function step(dt) {
+  const vx = DRIFT * D.x * dt, vy = DRIFT * D.y * dt;
+  nodes.forEach(n => {
+    n.x += vx; n.y += vy;
+    let w = false;
+    if (n.x > W + M) { n.x -= Wt; w = true; }
+    if (n.y < -M) { n.y += Ht; w = true; }
+    if (w) { n.glow = 0; pulses = pulses.filter(p => p.f !== n); }
+    n.glow = Math.max(0, n.glow - dt * 1.3);
+  });
+  spawnT -= dt;
+  if (spawnT <= 0) { spawnT = 1 + Math.random() * 1.2; spawn(); }
+  for (let i = pulses.length - 1; i >= 0; i--) {
+    const p = pulses[i];
+    p.t += p.speed * dt;
+    const hx = p.f.x + p.e.dx / p.len * p.t, hy = p.f.y + p.e.dy / p.len * p.t;
+    if (hx > W + 80 || hy < -80) { pulses.splice(i, 1); continue; }
+    if (p.t >= p.len) { pulses.splice(i, 1); fire(p.e.n); }
+  }
+}
+
+function draw() {
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+
+  ctx.lineWidth = 1.1; ctx.strokeStyle = `rgba(${RED},.3)`;
+  ctx.beginPath();
+  edges.forEach(e => { ctx.moveTo(e.a.x, e.a.y); ctx.lineTo(e.a.x + e.dx, e.a.y + e.dy); });
+  ctx.stroke();
+
+  pulses.forEach(p => {
+    const ux = p.e.dx / p.len, uy = p.e.dy / p.len;
+    const tail = Math.max(0, p.t - 80);
+    const hx = p.f.x + ux * p.t, hy = p.f.y + uy * p.t;
+    const tx = p.f.x + ux * tail, ty = p.f.y + uy * tail;
+    const g = ctx.createLinearGradient(tx, ty, hx, hy);
+    g.addColorStop(0, `rgba(${RED},0)`); g.addColorStop(1, `rgba(${RED},1)`);
+    ctx.shadowColor = `rgb(${RED})`; ctx.shadowBlur = 10;
+    ctx.strokeStyle = g; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(hx, hy); ctx.stroke();
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath(); ctx.arc(hx, hy, 2.2, 0, 7); ctx.fill();
+    ctx.shadowBlur = 0;
+  });
+
+  nodes.forEach(n => {
+    if (n.x < -40 || n.x > W + 40 || n.y < -40 || n.y > H + 40) return;
+    const g = n.glow, v = Math.round(70 * g), tint = `rgb(${v},${v},${v})`;
+    ctx.save(); ctx.translate(n.x, n.y); ctx.scale(n.r, n.r);
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = (1.2 + g) / n.r;
+    ctx.strokeStyle = `rgba(${RED},${.65 + .35 * g})`;
+    if (g > .02) { ctx.shadowColor = `rgb(${RED})`; ctx.shadowBlur = 16 * g; }
+    ctx.fillStyle = tint; ctx.fill(P.out); ctx.stroke(P.out);
+    ctx.shadowBlur = 0;
+    ctx.save(); ctx.scale(.88, .88);
+    ctx.fillStyle = '#000'; ctx.fill(P.out); ctx.stroke(P.out);
+    ctx.restore();
+    ctx.fillStyle = tint; ctx.fill(P.ring); ctx.stroke(P.ring);
+    ctx.fillStyle = '#000'; ctx.fill(P.ring2); ctx.stroke(P.ring2);
+    ctx.fillStyle = tint;
+    for (let k = 0; k < 3; k++) {
+      ctx.save(); ctx.rotate(k * 2.0944);
+      ctx.fill(P.arrow); ctx.stroke(P.arrow);
+      ctx.restore();
+    }
+    if (g > .02) { ctx.shadowColor = `rgb(${RED})`; ctx.shadowBlur = 12 * g; }
+    ctx.fill(P.t); ctx.stroke(P.t);
+    ctx.fill(P.spikes); ctx.stroke(P.spikes);
+    ctx.restore();
+  });
+}
+
+function loop(ts) {
+  const dt = Math.min(.05, (ts - last) / 1000 || 0); last = ts;
+  step(dt); draw();
+  requestAnimationFrame(loop);
+}
+
+function start() {
+  build();
+  if (reduce) { draw(); return; }
+  for (let i = 0; i < 3; i++) spawn();
+}
+
+let rt;
+addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(start, 150); });
+start();
+if (!reduce) requestAnimationFrame(loop);
+</script>
+<main class="rules poster" id="p-affiche" hidden>
+  <div class="aff">
+    <span class="cn tl"></span><span class="cn tr"></span><span class="cn bl"></span><span class="cn br"></span>
+    <div class="logo-wrap" id="logoWrap"><i class="ring"></i><i class="ring r2"></i></div>
+    <h1>THAUMERIS</h1>
+    <p class="tagline">Dark RP · SCP&nbsp;: Secret Laboratory</p>
+    <div class="signs"><span class="chip"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><circle cx="7" cy="7" r="5.5"/><circle cx="7" cy="7" r="1.8" fill="currentColor"/></svg>Communauté francophone</span><span class="chip"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 1 12.5 4v6L7 13 1.5 10V4Z"/></svg>Communauté française</span><span class="chip"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 1.5 13 12.5H1Z"/></svg>Dark RP</span><span class="chip"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M7 1 13 7 7 13 1 7Z"/></svg>SCP&nbsp;: Secret Laboratory</span></div>
+    <div class="plaque"><div class="in"><p><b>Thaumeris</b> est une communauté francophone et française dédiée au Dark RP sur SCP&nbsp;: Secret Laboratory. Incarne ton rôle jusqu’au bout, respecte l’éthique de la Fondation et plonge dans une ambiance sombre et immersive.</p></div></div>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const nav = { accueil: $('nav'), reglement: $('nav2') };
+const pages = { accueil: 'home', reglement: 'p-reglement', ethique: 'p-ethique', comportement: 'p-comportement', roles: 'p-roles', affiche: 'p-affiche' };
+const group = { accueil: 'accueil', reglement: 'reglement', ethique: 'reglement', comportement: 'reglement', roles: 'reglement', affiche: '' };
+const show = name => {
+  Object.entries(pages).forEach(([k, id]) => { $(id).hidden = k !== name; });
+  Object.entries(nav).forEach(([k, b]) => group[name] === k ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  if (pages[name]) $(pages[name]).scrollTop = 0;
+};
+const go = name => { show(name); try { location.hash = name; } catch (e) {} };
+const sync = () => { const h = location.hash.slice(1); show(pages[h] ? h : 'affiche'); };
+$('nav').addEventListener('click', () => go('accueil'));
+$('nav2').addEventListener('click', () => go('reglement'));
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
+const topLogo = document.querySelector('.top .emb');
+$('logoWrap').appendChild(topLogo.cloneNode(true));
+topLogo.addEventListener('click', () => go('affiche'));
+addEventListener('hashchange', sync);
+sync();
+</script>
+</body>
+</html>
